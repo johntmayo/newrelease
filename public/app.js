@@ -357,9 +357,29 @@ function typeLabel(t) {
   return { stream: 'Streaming', free: 'Free', ads: 'Ads', rent: 'Rent', buy: 'Buy' }[t] || t;
 }
 
-modalClose.addEventListener('click', closeModal);
+const modalDragHandle = $('modal-drag-handle');
+
+modalClose.addEventListener('click', e => { e.stopPropagation(); closeModal(); });
 modalOverlay.addEventListener('click', e => { if (e.target === modalOverlay) closeModal(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+// Touch support for modal close button
+modalClose.addEventListener('touchend', e => {
+  e.preventDefault();
+  e.stopPropagation();
+  closeModal();
+});
+
+// Mobile drag handle tap to close
+modalDragHandle.addEventListener('click', e => {
+  e.stopPropagation();
+  closeModal();
+});
+modalDragHandle.addEventListener('touchend', e => {
+  e.preventDefault();
+  e.stopPropagation();
+  closeModal();
+});
 
 // ─── Filter wiring ────────────────────────────────────────────────────────────
 let searchDebounce;
